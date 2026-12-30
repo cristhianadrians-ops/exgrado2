@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXAMEN DE GRADO — Unidad Educativa Vicente Rocafuerte</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .review-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- Barra superior fija -->
+  <header class="sticky top-0 z-30 bg-[#0b2545] text-white border-b border-[#133b6b] shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-xs sm:text-sm font-extrabold tracking-wide uppercase truncate">
+          UNIDAD EDUCATIVA VICENTE ROCAFUERTE · EXAMEN DE GRADO
+        </div>
+        <div class="text-[11px] text-blue-200 font-medium truncate">
+          CÓDIGO AMIE 09H03844 · El Empalme - Ecuador
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div id="sync-badge" class="bg-[#133b6b] border border-blue-400/30 rounded-xl px-3 py-1.5 text-center">
+          <span class="block text-[10px] uppercase tracking-wider font-semibold text-blue-200">Respaldo</span>
+          <span id="sync-status" class="text-xs sm:text-sm font-bold text-amber-300">Pendiente</span>
+        </div>
+
+        <div class="bg-[#133b6b] border border-blue-400/30 rounded-xl px-3 py-1.5 text-center">
+          <span class="block text-[10px] uppercase tracking-wider font-semibold text-blue-200">Respondidas</span>
+          <span id="answered-counter" class="text-sm sm:text-base font-bold text-white">0 / 100</span>
+        </div>
+
+        <div id="timer-box" class="bg-white text-[#0b2545] border border-blue-200 rounded-xl px-3.5 py-1.5 text-center">
+          <span class="block text-[10px] uppercase tracking-wider font-bold text-[#133b6b]">Tiempo</span>
+          <span id="timer-display" class="text-sm sm:text-base font-mono font-extrabold">02:00:00</span>
+        </div>
+
+        <button
+          id="btn-open-confirm"
+          type="button"
+          class="bg-amber-400 hover:bg-amber-300 text-[#0b2545] text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer"
+        >
+          Finalizar / Calificar examen
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+
+    <!-- Encabezado institucional y datos del estudiante -->
+    <section class="bg-white border-2 border-[#0b2545] rounded-2xl p-5 sm:p-6 shadow-xs print-card">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-4">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.16em] text-[#133b6b]">
+            CÓDIGO AMIE 09H03844 · El Empalme - Ecuador
+          </p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0b2545] tracking-tight mt-0.5">
+            UNIDAD EDUCATIVA VICENTE ROCAFUERTE
+          </h1>
+          <div class="mt-2 inline-flex flex-wrap items-center gap-2">
+            <span class="bg-[#0b2545] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 py-1 rounded-lg">
+              EXAMEN DE GRADO
+            </span>
+            <span class="text-xs font-semibold text-slate-600">
+              100 preguntas · 20 por asignatura · Duración: 2 horas
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campos del estudiante -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-4 gap-3 no-print">
+        <div>
+          <label for="student-name" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Nombre
+          </label>
+          <input
+            id="student-name"
+            type="text"
+            placeholder="Nombre completo"
+            class="w-full bg-slate-50 text-slate-900 text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0b2545]"
+          />
+        </div>
+        <div>
+          <label for="student-id" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Cédula / ID
+          </label>
+          <input
+            id="student-id"
+            type="text"
+            placeholder="Número de cédula o ID"
+            class="w-full bg-slate-50 text-slate-900 text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0b2545]"
+          />
+        </div>
+        <div>
+          <label for="student-parallel" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
+            Paralelo
+          </label>
+          <input
+            id="student-parallel"
+            type="text"
+            placeholder="Ej. 3.º BGU 'A'"
+            class="w-full bg-slate-50 text-slate-900 text-sm px-3 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0b2545]"
+          />
+        </div>
+        <div class="flex items-end gap-2">
+          <button
+            id="btn-recover-exam"
+            type="button"
+            class="flex-1 bg-[#eef4fb] hover:bg-blue-100 text-[#0b2545] border border-blue-300 text-xs sm:text-sm font-extrabold px-3 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            Recuperar
+          </button>
+          <button
+            id="btn-new-student"
+            type="button"
+            class="flex-1 bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-extrabold px-3 py-2.5 rounded-xl transition cursor-pointer"
+            title="Inicia un intento nuevo sin bloquearse por el anterior"
+          >
+            Nuevo intento
+          </button>
+        </div>
+      </div>
+
+      <!-- Ficha visible solo al imprimir -->
+      <div class="print-only mt-3 pt-3 border-t border-slate-300 text-xs sm:text-sm text-slate-800">
+        <div class="grid grid-cols-3 gap-2 font-semibold">
+          <span id="print-student-name">Nombre: No especificado</span>
+          <span id="print-student-id">Cédula / ID: No especificado</span>
+          <span id="print-student-parallel">Paralelo: No especificado</span>
+        </div>
+        <p id="print-student-summary" class="mt-1.5 font-bold text-[#0b2545]"></p>
+      </div>
+    </section>
+
+    <!-- Banner de cierre automático por tiempo -->
+    <div id="timeout-banner" class="hidden bg-rose-50 border-2 border-rose-300 text-rose-900 rounded-2xl p-4 shadow-xs print-card">
+      <div class="flex items-start gap-3">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-rose-600 text-white font-bold text-sm shrink-0">!</span>
+        <div>
+          <h2 class="font-bold text-base">Tiempo agotado — Examen cerrado automáticamente</h2>
+          <p class="text-sm mt-0.5">
+            Se cumplieron las 2 horas (02:00:00). Se conserva el puntaje acumulado y se muestran los resultados finales.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modo de visualización: UNA SOLA PREGUNTA A LA VEZ -->
+    <section id="single-question-stage" class="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm min-h-[420px] flex flex-col justify-between no-print">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200">
+          <div class="flex items-center gap-2.5">
+            <span id="sq-number-badge" class="bg-[#0b2545] text-white text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl">
+              Pregunta 1 de 100
+            </span>
+            <span id="sq-subject-badge" class="bg-[#eef4fb] text-[#0b2545] border border-blue-200 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl">
+              Razonamiento Numérico
+            </span>
+          </div>
+          <span id="sq-status-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">
+            Sin responder
+          </span>
+        </div>
+
+        <h2 id="sq-text" class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug mt-6"></h2>
+
+        <div id="sq-options" class="mt-6 grid grid-cols-1 gap-3"></div>
+      </div>
+
+      <!-- Navegación Anterior / Siguiente -->
+      <div class="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button
+          id="btn-prev"
+          type="button"
+          class="px-5 py-3 rounded-xl border-2 border-slate-300 text-slate-800 font-bold hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+        >
+          Anterior
+        </button>
+
+        <div class="text-xs sm:text-sm font-semibold text-slate-600">
+          Use el mapa inferior para saltar entre las 100 preguntas
+        </div>
+
+        <button
+          id="btn-next"
+          type="button"
+          class="px-5 py-3 rounded-xl bg-[#0b2545] text-white font-bold hover:bg-[#133b6b] disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer"
+        >
+          Siguiente
+        </button>
+      </div>
+    </section>
+
+    <!-- Mapa / cuadrícula rápida de las 100 preguntas -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-[#0b2545]">
+          Mapa rápido de las 100 preguntas
+        </h3>
+        <div class="flex flex-wrap items-center gap-3 text-xs font-semibold text-slate-600">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-[#0b2545] inline-block"></span> Actual
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-blue-100 border border-blue-400 inline-block"></span> Respondida
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Pendiente
+          </span>
+        </div>
+      </div>
+      <div id="question-grid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5"></div>
+    </section>
+
+    <!-- Panel de resultados finales -->
+    <section id="results-panel" class="hidden space-y-6">
+      <div class="bg-white border-2 border-[#0b2545] rounded-2xl p-6 sm:p-8 shadow-sm print-card">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#eef4fb] text-[#0b2545] mb-2">
+              Resultado Oficial · EXAMEN DE GRADO · CÓDIGO AMIE 09H03844
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0b2545]">Puntaje Final</h2>
+            <p id="result-student-name" class="text-sm font-semibold text-slate-800 mt-1"></p>
+            <p id="result-student-meta" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+            <p id="result-timestamp" class="text-sm text-slate-500 mt-0.5"></p>
+            <p id="result-status-note" class="text-sm font-medium text-slate-700 mt-0.5"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 no-print">
+            <button
+              id="btn-save-results"
+              type="button"
+              class="bg-amber-400 hover:bg-amber-300 text-[#0b2545] font-extrabold px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              GUARDAR RESULTADOS
+            </button>
+            <button
+              id="btn-print-results"
+              type="button"
+              class="bg-[#0b2545] hover:bg-[#133b6b] text-white font-bold px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              IMPRIMIR
+            </button>
+            <button
+              id="btn-save-png"
+              type="button"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              GUARDAR EN IMAGEN (PNG)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+          <div class="bg-[#eef4fb] border border-blue-200 rounded-2xl p-5 text-center">
+            <span class="block text-xs font-bold uppercase tracking-wider text-[#133b6b]">Aciertos totales</span>
+            <span id="final-score" class="block text-4xl font-extrabold text-[#0b2545] mt-1">0 / 100</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-600">Nota sobre 10</span>
+            <span id="final-grade" class="block text-4xl font-extrabold text-slate-900 mt-1">0.00 / 10</span>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-600">Respondidas</span>
+            <span id="final-answered" class="block text-4xl font-extrabold text-slate-900 mt-1">0 / 100</span>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-bold text-[#0b2545] mb-3">Desglose por asignatura (20 preguntas c/u)</h3>
+        <div id="subject-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- Revisión detallada de las 100 preguntas -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs print-card">
+        <h3 class="text-xl font-bold text-[#0b2545] mb-1">Revisión detallada de las 100 preguntas</h3>
+        <p class="text-sm text-slate-600 mb-5">
+          Estado de cada respuesta (CORRECTA o INCORRECTA) y clave correcta en las preguntas falladas.
+        </p>
+        <div id="review-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast de estado -->
+  <div id="status-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-[#0b2545] text-white text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border border-blue-300/30 no-print"></div>
+
+  <!-- Modal de confirmación -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-[#0b2545]">Finalizar y calificar examen</h3>
+      <p id="confirm-modal-text" class="text-sm text-slate-600 mt-2">
+        ¿Está seguro de que desea finalizar el examen?
+      </p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          id="btn-cancel-confirm"
+          type="button"
+          class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 cursor-pointer"
+        >
+          Continuar
+        </button>
+        <button
+          id="btn-confirm-submit"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-[#0b2545] text-white font-semibold hover:bg-[#133b6b] cursor-pointer"
+        >
+          Sí, finalizar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Módulo Firebase (debe ir antes del script principal para exponer las funciones globales) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBognbvQ4lobEBjsdm53Vq9h9vyETjEZWk",
+      authDomain: "examendegrado-fbdc2.firebaseapp.com",
+      projectId: "examendegrado-fbdc2",
+      storageBucket: "examendegrado-fbdc2.firebasestorage.app",
+      messagingSenderId: "1075029232029",
+      appId: "1:1075029232029:web:ba6a22e2be2dedf6708774"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function getIntentoId(cedula, paralelo = "general", intentoNum = 1) {
+      const cleanId = String(cedula || "sin_id").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const cleanPar = String(paralelo || "general").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const cleanInt = Math.max(1, Number(intentoNum) || 1);
+      return `09H03844_${cleanPar}_${cleanId}_int${cleanInt}`;
+    }
+
+    window.guardarExamenEnNube = async function (datos) {
+      const intentoId = getIntentoId(datos.cedula, datos.paralelo, datos.intentoNum);
+      localStorage.setItem(`backup_rocafuerte_${intentoId}`, JSON.stringify(datos));
+
+      if (!navigator.onLine) {
+        return { ok: false, offline: true };
+      }
+
+      try {
+        await setDoc(
+          doc(db, "intentos_examen", intentoId),
+          {
+            ...datos,
+            codigoAmie: "09H03844",
+            actualizadoEn: serverTimestamp()
+          },
+          { merge: true }
+        );
+        return { ok: true };
+      } catch (err) {
+        console.error("Error guardando en Firestore:", err);
+        return { ok: false, error: err };
+      }
+    };
+
+    window.recuperarExamen = async function (cedula, paralelo = "general", intentoNum = 1) {
+      const intentoId = getIntentoId(cedula, paralelo, intentoNum);
+      const localRaw = localStorage.getItem(`backup_rocafuerte_${intentoId}`);
+      const localData = localRaw ? JSON.parse(localRaw) : null;
+
+      if (!navigator.onLine) return localData;
+
+      try {
+        const snap = await getDoc(doc(db, "intentos_examen", intentoId));
+        if (!snap.exists()) return localData;
+        const nubeData = snap.data();
+
+        const localCount = Object.keys(localData?.respuestas || {}).length;
+        const nubeCount = Object.keys(nubeData?.respuestas || {}).length;
+        return localCount > nubeCount ? localData : nubeData;
+      } catch (err) {
+        console.error("Error leyendo Firestore:", err);
+        return localData;
+      }
+    };
+
+    window.dispatchEvent(new Event("firebase-examen-listo"));
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TOTAL_SECONDS = 2 * 60 * 60; // 2 horas exactas
+      const LETTERS = ["A", "B", "C", "D"];
+      const LAST_SESSION_KEY = "rocafuerte_ultima_sesion_09H03844";
+
+      // 100 preguntas exactas: 20 por asignatura (sin figuras abstractas)
+      const SUBJECTS = [
+        {
+          id: "numerico",
+          name: "Razonamiento Numérico",
+          questions: [
+            { q: "Una persona tiene 140 duraznos. Regala 25, pierde 15, vende 22 y compra 18. Si reparte el resto entre 8 niños, ¿cuántos recibe cada uno?", options: ["12 duraznos por niño", "9 duraznos por niño", "13 duraznos por niño", "10 duraznos por niño"], answer: "A" },
+            { q: "El precio de 3 cocinas es de $1.350,00 sin IVA. ¿Cuánto hay que pagar por cada una si el IVA es del 14%?", options: ["$513,00", "$450,00", "$522,00", "$504,00"], answer: "A" },
+            { q: "El precio de 5 refrigeradoras es de $1.000,00 sin IVA. ¿Cuánto hay que pagar por cada una si el IVA es del 15%?", options: ["$226,00", "$234,00", "$230,00", "$200,00"], answer: "C" },
+            { q: "Lucía tiene la 3.ª parte de la edad de Marta. Si Lucía tiene 14 años, ¿qué edad tendrá Marta cuando Lucía tenga 28 años?", options: ["56 años", "52 años", "42 años", "84 años"], answer: "A" },
+            { q: "Una trabajadora gana $750,00 en su empleo. Si recibe un aumento de sueldo del 20%, ¿cuánto ganará después del aumento?", options: ["$937,50", "$770,00", "$900,00", "$862,50"], answer: "C" },
+            { q: "En un colegio hay 600 alumnos. Si el 35% son mujeres, ¿cuántos hombres hay?", options: ["360 hombres", "210 hombres", "390 hombres", "420 hombres"], answer: "C" },
+            { q: "En el colegio A hay 125 hombres de 200 alumnos; en el colegio B hay 101 hombres de 180 alumnos; y en el colegio C hay 82 hombres de 120 alumnos. ¿En qué colegio existe el mayor porcentaje de hombres?", options: ["Colegio C (68,33%)", "Colegio A (62,50%)", "Colegio B (56,11%)", "Todos tienen el mismo porcentaje"], answer: "A" },
+            { q: "Una persona tiene 360 canicas. El 45% son blancas y el 10% son rojas; el resto son negras. ¿Cuántas canicas son negras?", options: ["180 canicas", "36 canicas", "162 canicas", "198 canicas"], answer: "C" },
+            { q: "Una persona tiene 124 duraznos. Regala 24, pierde 24, vende 22 y compra 18. Si reparte el resto entre 8 niños, ¿cuántos recibe cada uno?", options: ["12 duraznos por niño", "11 duraznos por niño", "10 duraznos por niño", "9 duraznos por niño"], answer: "D" },
+            { q: "Trabajando 6 horas se realizan 120 m² utilizando 900 ladrillos. ¿Cuántas horas y cuántos ladrillos se requieren para realizar 60 m²?", options: ["4,5 horas y 600 ladrillos", "6 horas y 450 ladrillos", "3 horas y 900 ladrillos", "3 horas y 450 ladrillos"], answer: "D" },
+            { q: "El precio de 4 refrigeradoras es de $2.400,00 sin IVA. ¿Cuánto hay que pagar por cada una si el IVA es del 15%?", options: ["$690,00", "$600,00", "$702,00", "$678,00"], answer: "A" },
+            { q: "Una aleación está compuesta por 37% de níquel, 17% de cobre y 14% de aluminio. ¿Qué porcentaje restante corresponde a otros metales?", options: ["32%", "68%", "28%", "36%"], answer: "A" },
+            { q: "En un colegio hay 480 alumnos. Si el 40% son mujeres, ¿cuántos hombres hay?", options: ["288 hombres", "192 hombres", "264 hombres", "312 hombres"], answer: "A" },
+            { q: "Una lavadora cuesta $120,00, un celular $295,00 y un televisor $375,00. ¿Cuánto costará comprar 2 televisores, 5 celulares y 3 lavadoras?", options: ["$2.475,00", "$2.585,00", "$2.540,00", "$2.650,00"], answer: "B" },
+            { q: "Un maquinista revisa el aceite 10 veces, los frenos 9 veces y las ruedas 6 veces cada mes. En 5 meses, ¿cuántas veces habrá revisado los frenos, ruedas y aceite, respectivamente?", options: ["45, 30 y 50 veces", "45, 50 y 30 veces", "50, 45 y 30 veces", "30, 50 y 45 veces"], answer: "A" },
+            { q: "Las 3/5 partes de un número son 18. ¿Cuánto representan las 5/6 partes del mismo número?", options: ["30", "20", "25", "35"], answer: "C" },
+            { q: "18 artesanos producen 72 sombreros en 8 horas. ¿Cuántos sombreros producirán 21 artesanos en el mismo tiempo?", options: ["69 sombreros", "84 sombreros", "54 sombreros", "104 sombreros"], answer: "B" },
+            { q: "En el colegio A hay 74 hombres de 200 alumnos; en el colegio B hay 115 hombres de 180 alumnos; y en el colegio C hay 98 hombres de 120 alumnos. ¿En qué colegio existe el mayor porcentaje de hombres?", options: ["Colegio B (63,89%)", "Todos tienen el mismo porcentaje", "Colegio C (81,67%)", "Colegio A (37,00%)"], answer: "C" },
+            { q: "El precio de 2 refrigeradoras es de $720,00 sin IVA. ¿Cuánto hay que pagar por cada una si el IVA es del 14%?", options: ["$417,60", "$410,40", "$403,20", "$360,00"], answer: "B" },
+            { q: "Si 4x + 6 = 30, ¿cuál es el valor de x?", options: ["4", "5", "6", "8"], answer: "C" }
+          ]
+        },
+        {
+          id: "biologia",
+          name: "Biología",
+          questions: [
+            { q: "El ADN es una molécula fundamental para los seres vivos porque almacena y transmite la información genética. ¿Cuáles son sus componentes estructurales básicos?", options: ["Aminoácidos, lípidos y glucosa.", "Fosfato, azúcar desoxirribosa y bases nitrogenadas.", "Ribosa, proteínas y ácidos grasos.", "Glucosa, nucleótidos y enzimas."], answer: "B" },
+            { q: "En una molécula de ADN, la adenina se une específicamente con la timina, mientras que la guanina se une con la citosina. Si una cadena presenta 30% de adenina, ¿qué porcentaje corresponde a la guanina?", options: ["20%.", "30%.", "40%.", "70%."], answer: "A" },
+            { q: "Durante la replicación del ADN se producen dos moléculas nuevas a partir de una molécula original. ¿Por qué se considera que este proceso es semiconservativo?", options: ["Porque cada molécula nueva conserva una cadena original y sintetiza una cadena nueva.", "Porque ambas cadenas originales se destruyen.", "Porque únicamente se copia la mitad de los genes.", "Porque las moléculas nuevas contienen exclusivamente cadenas originales."], answer: "A" },
+            { q: "¿Cuál es la función principal del ARN mensajero (ARNm) durante la síntesis de proteínas?", options: ["Transportar oxígeno hacia las células.", "Destruir las proteínas defectuosas.", "Llevar la información genética desde el ADN hasta los ribosomas.", "Producir directamente los aminoácidos."], answer: "C" },
+            { q: "Una alteración en la estructura de una proteína puede afectar su funcionamiento celular. ¿Qué estructura celular participa directamente en la síntesis de proteínas?", options: ["Lisosoma.", "Ribosoma.", "Vacuola.", "Centríolo."], answer: "B" },
+            { q: "Durante la traducción genética, el ribosoma interpreta la información del ARN mensajero. ¿Cuántas bases nitrogenadas forman un codón?", options: ["Una.", "Dos.", "Tres.", "Cuatro."], answer: "C" },
+            { q: "Las enzimas aceleran las reacciones químicas que ocurren en los organismos. ¿Cuál es su principal mecanismo de acción?", options: ["Aumentan la temperatura celular.", "Disminuyen la energía de activación de las reacciones.", "Se consumen completamente durante cada reacción.", "Transforman todas las sustancias en glucosa."], answer: "B" },
+            { q: "Una célula somática humana presenta 46 cromosomas. Después de completar la mitosis, ¿cuántos cromosomas tendrá cada célula hija?", options: ["23.", "46.", "92.", "44."], answer: "B" },
+            { q: "¿Cuál es el resultado habitual de la meiosis en una célula germinal diploide?", options: ["Dos células diploides idénticas.", "Cuatro células haploides.", "Dos células haploides idénticas.", "Cuatro células diploides."], answer: "B" },
+            { q: "Durante la meiosis ocurre el entrecruzamiento o crossing-over. ¿Cuál es la importancia de este fenómeno?", options: ["Elimina todos los cromosomas sexuales.", "Duplica el número de cromosomas.", "Produce nuevas combinaciones de alelos y aumenta la variabilidad genética.", "Impide la formación de gametos."], answer: "C" },
+            { q: "Si una célula humana diploide contiene 46 cromosomas, ¿cuántos cromosomas tendrá un gameto normal?", options: ["12.", "22.", "23.", "46."], answer: "C" },
+            { q: "En la reproducción sexual humana, la unión del espermatozoide y el óvulo da origen a una nueva célula denominada:", options: ["Blastocisto.", "Cigoto.", "Embrión.", "Feto."], answer: "B" },
+            { q: "¿Qué hormona está directamente relacionada con la ovulación en la mujer?", options: ["Insulina.", "Hormona luteinizante (LH).", "Tiroxina.", "Adrenalina."], answer: "B" },
+            { q: "Durante el embarazo, la placenta cumple una función fundamental. ¿Cuál es su principal función fisiológica?", options: ["Producir los cromosomas del embrión.", "Realizar el intercambio de nutrientes, gases y productos de desecho entre la madre y el feto.", "Sustituir completamente los pulmones de la madre.", "Determinar el sexo genético del bebé después del nacimiento."], answer: "B" },
+            { q: "En los guisantes, el color amarillo de las semillas (A) domina sobre el verde (a). Si se cruzan dos plantas heterocigotas (Aa x Aa), ¿qué porcentaje de la descendencia presentará semillas verdes?", options: ["25%.", "50%.", "75%.", "100%."], answer: "A" },
+            { q: "En el mismo cruce (Aa x Aa), ¿cuál será la proporción genotípica esperada?", options: ["3 AA : 1 aa.", "2 AA : 2 aa.", "1 AA : 2 Aa : 1 aa.", "1 Aa : 1 aa."], answer: "C" },
+            { q: "Una planta de flores rojas heterocigota (Rr) se cruza con una planta de flores blancas homocigota recesiva (rr). Si el rojo es dominante, ¿qué porcentaje de la descendencia tendrá flores blancas?", options: ["25%.", "50%.", "75%.", "100%."], answer: "B" },
+            { q: "En una especie vegetal, al cruzar una flor roja con una blanca se obtienen flores rosadas. ¿Qué patrón de herencia representa este fenómeno?", options: ["Dominancia completa.", "Codominancia.", "Dominancia incompleta.", "Herencia ligada al sexo."], answer: "C" },
+            { q: "La hemofilia es una enfermedad hereditaria recesiva ligada al cromosoma X. Si una mujer portadora tiene hijos con un hombre sano, ¿qué probabilidad existe de que un hijo varón presente hemofilia?", options: ["0%.", "25%.", "50%.", "100%."], answer: "C" },
+            { q: "¿Cuál es la diferencia entre genotipo y fenotipo?", options: ["El genotipo es la constitución genética y el fenotipo son las características observables.", "El genotipo corresponde al ambiente y el fenotipo a los cromosomas.", "Ambos términos representan exactamente lo mismo.", "El fenotipo es exclusivamente la información hereditaria."], answer: "A" }
+          ]
+        },
+        {
+          id: "fisica",
+          name: "Física",
+          questions: [
+            { q: "Un automóvil se desplaza a 20 m/s y aumenta su velocidad uniformemente hasta alcanzar 44 m/s en 6 segundos. ¿Cuál es su aceleración?", options: ["2 m/s²", "4 m/s²", "6 m/s²", "8 m/s²"], answer: "B" },
+            { q: "Un vehículo parte del reposo y alcanza una velocidad de 30 m/s después de recorrer 150 metros. ¿Cuál fue su aceleración?", options: ["2 m/s²", "3 m/s²", "4 m/s²", "5 m/s²"], answer: "B" },
+            { q: "Un objeto es lanzado verticalmente hacia arriba con una velocidad inicial de 40 m/s. Considerando g = 10 m/s², ¿cuánto tiempo tarda en alcanzar su altura máxima?", options: ["2 s", "3 s", "4 s", "8 s"], answer: "C" },
+            { q: "Una pelota es lanzada horizontalmente desde una altura de 80 metros con una velocidad de 15 m/s. Considerando que g = 10 m/s², ¿cuánto tiempo tarda en llegar al suelo?", options: ["2 s", "3 s", "4 s", "8 s"], answer: "C" },
+            { q: "Un cuerpo realiza un movimiento circular uniforme con una velocidad de 12 m/s y un radio de 4 metros. ¿Cuál es su aceleración centrípeta?", options: ["18 m/s²", "24 m/s²", "36 m/s²", "48 m/s²"], answer: "C" },
+            { q: "Un objeto de 8 kg experimenta una fuerza neta de 56 N. ¿Cuál es la aceleración que adquiere?", options: ["5 m/s²", "6 m/s²", "7 m/s²", "8 m/s²"], answer: "C" },
+            { q: "Un cuerpo de 10 kg se encuentra sobre una superficie horizontal. Si el coeficiente de rozamiento cinético es 0,2 y se aplica una fuerza horizontal de 50 N, ¿cuál es su aceleración? Considere g = 10 m/s².", options: ["2 m/s²", "3 m/s²", "4 m/s²", "5 m/s²"], answer: "B" },
+            { q: "Un estudiante empuja una caja con una fuerza de 100 N formando un ángulo de 60° respecto a la horizontal. ¿Cuál es la componente horizontal de dicha fuerza?", options: ["25 N", "50 N", "75 N", "100 N"], answer: "B" },
+            { q: "Una fuerza constante de 80 N desplaza un objeto 5 metros en la misma dirección de la fuerza. ¿Cuánto trabajo realiza?", options: ["16 J", "85 J", "400 J", "800 J"], answer: "C" },
+            { q: "Un automóvil de 1 200 kg se desplaza a una velocidad de 20 m/s. ¿Cuál es su energía cinética?", options: ["120 000 J", "180 000 J", "240 000 J", "480 000 J"], answer: "C" },
+            { q: "Un objeto de 5 kg se encuentra a una altura de 25 metros. ¿Cuál es su energía potencial gravitacional? Considere g = 10 m/s².", options: ["250 J", "500 J", "1 000 J", "1 250 J"], answer: "D" },
+            { q: "Una máquina realiza un trabajo de 18 000 J en 30 segundos. ¿Cuál es su potencia?", options: ["300 W", "450 W", "600 W", "900 W"], answer: "C" },
+            { q: "Un cuerpo de 4 kg cae libremente desde una altura de 45 metros. Despreciando la resistencia del aire, ¿cuál será su velocidad justo antes de tocar el suelo?", options: ["15 m/s", "20 m/s", "25 m/s", "30 m/s"], answer: "D" },
+            { q: "Una máquina tiene una potencia útil de 800 W y recibe una potencia de 1 000 W. ¿Cuál es su eficiencia?", options: ["60%", "70%", "80%", "90%"], answer: "C" },
+            { q: "Un cuerpo realiza 40 oscilaciones en 10 segundos. ¿Cuál es su frecuencia?", options: ["2 Hz", "4 Hz", "5 Hz", "10 Hz"], answer: "B" },
+            { q: "Un péndulo realiza una oscilación completa en 2 segundos. ¿Cuál es su frecuencia?", options: ["0,25 Hz", "0,5 Hz", "1 Hz", "2 Hz"], answer: "B" },
+            { q: "Una onda se propaga con una frecuencia de 50 Hz y una longitud de onda de 4 metros. ¿Cuál es su velocidad de propagación?", options: ["100 m/s", "150 m/s", "200 m/s", "250 m/s"], answer: "C" },
+            { q: "Una onda presenta una velocidad de propagación de 340 m/s y una frecuencia de 170 Hz. ¿Cuál es su longitud de onda?", options: ["0,5 m", "1 m", "2 m", "4 m"], answer: "C" },
+            { q: "Una onda electromagnética tiene una frecuencia de 6×10¹⁴ Hz. Si la velocidad de la luz es 3×10⁸ m/s, ¿cuál es su longitud de onda?", options: ["2×10⁻⁷ m", "5×10⁻⁷ m", "2×10⁻⁶ m", "5×10⁻⁶ m"], answer: "B" },
+            { q: "Cuando dos ondas se encuentran y sus amplitudes se suman, produciendo una onda de mayor amplitud, ocurre el fenómeno denominado:", options: ["Difracción.", "Reflexión.", "Interferencia constructiva.", "Refracción."], answer: "C" }
+          ]
+        },
+        {
+          id: "quimica",
+          name: "Química",
+          questions: [
+            { q: "Un átomo presenta 17 protones, 18 neutrones y 17 electrones. ¿Cuál es su número másico y qué elemento representa?", options: ["17, cloro.", "35, cloro.", "18, argón.", "35, azufre."], answer: "B" },
+            { q: "Un elemento químico tiene número atómico 20. ¿Cuál es su configuración electrónica?", options: ["1s² 2s² 2p⁶ 3s² 3p⁶ 4s².", "1s² 2s² 2p⁶ 3s² 3p⁴.", "1s² 2s² 2p⁶ 3s² 3p⁶ 3d².", "1s² 2s² 2p⁶ 3s² 3p⁶ 4p²."], answer: "A" },
+            { q: "Dos átomos tienen el mismo número atómico, pero diferente número de neutrones. ¿Cómo se denominan?", options: ["Isóbaros.", "Isótonos.", "Isótopos.", "Iones."], answer: "C" },
+            { q: "¿Qué sucede con el radio atómico cuando nos desplazamos de izquierda a derecha en un período de la tabla periódica?", options: ["Aumenta progresivamente.", "Disminuye progresivamente.", "Permanece constante.", "Se duplica."], answer: "B" },
+            { q: "Un átomo neutro de calcio tiene número atómico 20. Cuando pierde dos electrones, se transforma en:", options: ["Ca⁻².", "Ca⁺.", "Ca⁺².", "Ca⁻."], answer: "C" },
+            { q: "¿Cuál de los siguientes elementos presenta mayor electronegatividad?", options: ["Sodio.", "Calcio.", "Flúor.", "Potasio."], answer: "C" },
+            { q: "Un elemento pertenece al grupo 17 de la tabla periódica. ¿Cuál es su característica química más representativa?", options: ["Tiene un electrón de valencia.", "Tiene siete electrones de valencia.", "Tiene ocho electrones de valencia.", "No presenta tendencia a ganar electrones."], answer: "B" },
+            { q: "Cuando el sodio (Na) reacciona con el cloro (Cl), se forma NaCl. ¿Qué tipo de enlace predomina en este compuesto?", options: ["Covalente polar.", "Covalente no polar.", "Iónico.", "Metálico."], answer: "C" },
+            { q: "¿Cuál de las siguientes sustancias presenta un enlace covalente no polar?", options: ["HCl.", "H₂.", "NaCl.", "MgO."], answer: "B" },
+            { q: "Un elemento X presenta valencia +3 y otro elemento Y presenta valencia −2. ¿Cuál es la fórmula correcta del compuesto formado?", options: ["XY.", "X₂Y₃.", "X₃Y₂.", "XY₃."], answer: "B" },
+            { q: "¿Cuál es el nombre correcto del compuesto Fe₂O₃?", options: ["Óxido de hierro (II).", "Óxido de hierro (III).", "Trióxido de hierro.", "Óxido ferroso."], answer: "B" },
+            { q: "El compuesto Ca(OH)₂ pertenece al grupo de los:", options: ["Ácidos oxácidos.", "Hidruros.", "Hidróxidos.", "Óxidos ácidos."], answer: "C" },
+            { q: "¿Cuál es la fórmula química del ácido sulfúrico?", options: ["H₂SO₃.", "H₂SO₄.", "HSO₄.", "H₂S."], answer: "B" },
+            { q: "Cuando un ácido reacciona con una base y produce una sal y agua, ocurre una reacción de:", options: ["Descomposición.", "Combustión.", "Neutralización.", "Sustitución simple."], answer: "C" },
+            { q: "¿Cuál es el nombre correcto de Na₂SO₄?", options: ["Sulfito de sodio.", "Sulfato de sodio.", "Sulfuro de sodio.", "Sulfato de calcio."], answer: "B" },
+            { q: "Identifique el nombre del compuesto HNO₃.", options: ["Ácido nitroso.", "Ácido nítrico.", "Ácido sulfúrico.", "Ácido hiponitroso."], answer: "B" },
+            { q: "¿Cuál es la fórmula del hidróxido de aluminio?", options: ["AlOH.", "Al(OH)₂.", "Al(OH)₃.", "Al₂OH."], answer: "C" },
+            { q: "En la ecuación 2H₂ + O₂ → 2H₂O, ¿cuántos moles de agua se producen a partir de 2 moles de hidrógeno, si el oxígeno está en cantidad suficiente?", options: ["1 mol.", "2 moles.", "3 moles.", "4 moles."], answer: "B" },
+            { q: "¿Cuál de las siguientes ecuaciones está correctamente balanceada?", options: ["H₂ + O₂ → H₂O", "2H₂ + O₂ → 2H₂O", "H₂ + 2O₂ → H₂O", "2H₂ + 2O₂ → H₂O"], answer: "B" },
+            { q: "Cuando el carbonato de calcio se descompone mediante calentamiento, produce óxido de calcio y dióxido de carbono. ¿Cuál es la ecuación correcta?", options: ["CaCO₃ → CaO + CO₂", "CaCO₃ → Ca + CO₃", "CaCO₃ → CaO + O₂", "CaCO₃ → Ca₂O + CO₂"], answer: "A" }
+          ]
+        },
+        {
+          id: "lengua",
+          name: "Lengua y Literatura",
+          questions: [
+            { q: "¿Cuál es la finalidad principal de un texto argumentativo?", options: ["Narrar una historia imaginaria.", "Defender una postura mediante razones y evidencias.", "Describir las características de un personaje.", "Informar sobre acontecimientos históricos."], answer: "B" },
+            { q: "Lee la expresión: «La educación es la llave que abre las puertas del futuro». ¿Qué recurso literario se utiliza?", options: ["Hipérbole.", "Metáfora.", "Anáfora.", "Onomatopeya."], answer: "B" },
+            { q: "¿Cuál es el sinónimo de la palabra efímero?", options: ["Eterno.", "Duradero.", "Pasajero.", "Permanente."], answer: "C" },
+            { q: "¿Cuál es el antónimo de perspicaz?", options: ["Inteligente.", "Astuto.", "Observador.", "Ingenuo."], answer: "D" },
+            { q: "¿Qué significa la expresión «leer entre líneas»?", options: ["Leer rápidamente un texto.", "Comprender mensajes implícitos que no están expresados directamente.", "Leer únicamente los títulos.", "Identificar las palabras desconocidas."], answer: "B" },
+            { q: "Identifica la relación analógica: Libro es a leer como música es a:", options: ["Escuchar.", "Escribir.", "Dibujar.", "Hablar."], answer: "A" },
+            { q: "¿Cuál de las siguientes opciones expresa una inferencia?", options: ["Repetir exactamente una oración del texto.", "Copiar el título de una lectura.", "Deducir información a partir de las pistas que ofrece el texto.", "Identificar el número de párrafos."], answer: "C" },
+            { q: "Si una persona sostiene una opinión sin presentar pruebas ni argumentos, su postura carece principalmente de:", options: ["Creatividad.", "Fundamentación.", "Originalidad.", "Subjetividad."], answer: "B" },
+            { q: "¿Cuál es la idea principal de un texto?", options: ["El dato menos importante.", "El mensaje central que desarrolla el autor.", "La última oración del texto.", "Una opinión secundaria."], answer: "B" },
+            { q: "Completa correctamente la analogía: Autor es a obra como compositor es a:", options: ["Teatro.", "Canción.", "Biblioteca.", "Lectura."], answer: "B" },
+            { q: "¿Cuál de las siguientes oraciones presenta correctamente el uso de la tilde diacrítica?", options: ["Tu eres responsable de tú futuro.", "Tú eres responsable de tu futuro.", "Tu eres responsable de tu futuro.", "Tú eres responsable de tú futuro."], answer: "B" },
+            { q: "En la oración «Los estudiantes prepararon sus exposiciones», ¿cuál es el núcleo del predicado?", options: ["Estudiantes.", "Sus.", "Prepararon.", "Exposiciones."], answer: "C" },
+            { q: "¿Qué tipo de palabra es rápidamente según su acentuación?", options: ["Aguda.", "Grave.", "Esdrújula.", "Sobresdrújula."], answer: "D" },
+            { q: "¿Cuál de las siguientes oraciones contiene una proposición subordinada?", options: ["María estudia y Pedro trabaja.", "El estudiante que llegó tarde pidió permiso.", "Juan lee, escribe y analiza.", "Pedro canta, pero María baila."], answer: "B" },
+            { q: "¿Qué función cumple el lenguaje cuando se utiliza para expresar sentimientos y emociones?", options: ["Referencial.", "Apelativa.", "Emotiva o expresiva.", "Metalingüística."], answer: "C" },
+            { q: "¿Cuál de las siguientes palabras está correctamente escrita?", options: ["Exepción.", "Excepción.", "Ecepción.", "Exsepción."], answer: "B" },
+            { q: "En la expresión «¡Qué hermosa mañana!», predomina la función:", options: ["Emotiva.", "Fática.", "Referencial.", "Metalingüística."], answer: "A" },
+            { q: "¿Qué signo de puntuación se utiliza principalmente para introducir una enumeración?", options: ["Punto y coma.", "Dos puntos.", "Puntos suspensivos.", "Paréntesis."], answer: "B" },
+            { q: "¿Qué es un texto cohesionado?", options: ["Un texto que contiene palabras difíciles.", "Un texto cuyas ideas están conectadas mediante recursos lingüísticos.", "Un texto que no tiene párrafos.", "Un texto que utiliza exclusivamente oraciones cortas."], answer: "B" },
+            { q: "¿Cuál de las siguientes expresiones presenta un pleonasmo?", options: ["Subir arriba.", "Caminar lentamente.", "Leer un libro.", "Escribir una carta."], answer: "A" }
+          ]
+        }
+      ];
+
+      const ALL_QUESTIONS = [];
+      let globalCounter = 1;
+      SUBJECTS.forEach((subj) => {
+        subj.questions.forEach((item, idx) => {
+          ALL_QUESTIONS.push({
+            uid: `${subj.id}-${idx}`,
+            globalNumber: globalCounter++,
+            subjectId: subj.id,
+            subjectName: subj.name,
+            q: item.q,
+            options: item.options,
+            answer: item.answer
+          });
+        });
+      });
+
+      const userAnswers = {};
+      let currentIndex = 0;
+      let attemptNumber = 1;
+      let expiresAt = Date.now() + TOTAL_SECONDS * 1000;
+      let remainingSeconds = TOTAL_SECONDS;
+      let timerInterval = null;
+      let isSubmitted = false;
+      let saveDebounce = null;
+
+      function getStudentInfo() {
+        return {
+          nombre: (document.getElementById("student-name").value || "").trim(),
+          cedula: (document.getElementById("student-id").value || "").trim(),
+          paralelo: (document.getElementById("student-parallel").value || "").trim()
+        };
+      }
+
+      function setSyncStatus(text, tone) {
+        const el = document.getElementById("sync-status");
+        el.textContent = text;
+        el.className = "text-xs sm:text-sm font-bold " + (
+          tone === "ok"
+            ? "text-emerald-300"
+            : tone === "err"
+              ? "text-rose-300"
+              : "text-amber-300"
+        );
+      }
+
+      function formatHMS(totalSec) {
+        const safe = Math.max(0, totalSec);
+        const h = Math.floor(safe / 3600);
+        const m = Math.floor((safe % 3600) / 60);
+        const s = safe % 60;
+        return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
+      }
+
+      function showToast(msg, isError) {
+        const toast = document.getElementById("status-toast");
+        toast.textContent = msg;
+        toast.className = `fixed bottom-5 right-5 z-50 max-w-sm text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border no-print ${
+          isError ? "bg-rose-700 text-white border-rose-400" : "bg-[#0b2545] text-white border-blue-300/30"
+        }`;
+        toast.classList.remove("hidden");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add("hidden"), 4000);
+      }
+
+      function updateCounters() {
+        const answered = Object.keys(userAnswers).length;
+        document.getElementById("answered-counter").textContent = `${answered} / ${ALL_QUESTIONS.length}`;
+      }
+
+      function buildPayload(reason) {
+        const info = getStudentInfo();
+        const res = calculateResults();
+        return {
+          nombre: info.nombre || "No especificado",
+          cedula: info.cedula || "sin_id",
+          paralelo: info.paralelo || "general",
+          intentoNum: attemptNumber,
+          indiceActual: currentIndex,
+          respuestas: { ...userAnswers },
+          expiresAt,
+          finalizado: isSubmitted,
+          motivoCierre: reason || null,
+          puntaje: res.totalCorrect,
+          nota10: Number(res.grade10),
+          respondidas: res.totalAnswered
+        };
+      }
+
+      function persistProgress(reason, immediate) {
+        const payload = buildPayload(reason);
+        localStorage.setItem(
+          LAST_SESSION_KEY,
+          JSON.stringify({ cedula: payload.cedula, paralelo: payload.paralelo, expiresAt })
+        );
+        localStorage.setItem(
+          `backup_rocafuerte_09H03844_${payload.paralelo}_${payload.cedula}_int${attemptNumber}`,
+          JSON.stringify(payload)
+        );
+
+        const runSave = async () => {
+          if (typeof window.guardarExamenEnNube !== "function") {
+            setSyncStatus("Local ✓", "warn");
+            return { ok: false, localOnly: true };
+          }
+          setSyncStatus("Guardando...", "warn");
+          const out = await window.guardarExamenEnNube(payload);
+          if (out?.ok) {
+            setSyncStatus("Nube ✓", "ok");
+          } else if (out?.offline) {
+            setSyncStatus("Sin red (Local)", "warn");
+          } else {
+            setSyncStatus("Local (Error)", "err");
+          }
+          return out;
+        };
+
+        clearTimeout(saveDebounce);
+        if (immediate) {
+          return runSave();
+        }
+        saveDebounce = setTimeout(() => { runSave(); }, 250);
+        return Promise.resolve({ ok: false, debounced: true });
+      }
+
+      function resetForNewStudent(showMsg) {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        attemptNumber += 1;
+        isSubmitted = false;
+        Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+        currentIndex = 0;
+        expiresAt = Date.now() + TOTAL_SECONDS * 1000;
+        remainingSeconds = TOTAL_SECONDS;
+        try {
+          localStorage.removeItem(LAST_SESSION_KEY);
+        } catch (_e) {}
+
+        document.getElementById("student-name").disabled = false;
+        document.getElementById("student-id").disabled = false;
+        document.getElementById("student-parallel").disabled = false;
+        document.getElementById("student-name").value = "";
+        document.getElementById("student-id").value = "";
+        document.getElementById("student-parallel").value = "";
+
+        const btnOpen = document.getElementById("btn-open-confirm");
+        btnOpen.disabled = false;
+        btnOpen.classList.remove("opacity-60", "cursor-not-allowed");
+
+        const btnSave = document.getElementById("btn-save-results");
+        if (btnSave) {
+          btnSave.disabled = false;
+          btnSave.textContent = "GUARDAR RESULTADOS";
+        }
+
+        document.getElementById("timeout-banner").classList.add("hidden");
+        document.getElementById("results-panel").classList.add("hidden");
+        document.getElementById("timer-box").className =
+          "bg-white text-[#0b2545] border border-blue-200 rounded-xl px-3.5 py-1.5 text-center";
+
+        setSyncStatus("Listo (Nuevo)", "warn");
+        updateCounters();
+        renderSingleQuestion();
+        renderGrid();
+        startTimer();
+        if (showMsg) {
+          showToast("Pantalla lista para un nuevo estudiante.", false);
+        }
+      }
+
+      async function recoverProgress(showFeedback) {
+        const info = getStudentInfo();
+        const cedula = info.cedula;
+        const paralelo = info.paralelo;
+
+        if (!cedula) {
+          if (showFeedback) {
+            showToast("Escribe la cédula / ID del estudiante para recuperar su intento.", true);
+          }
+          return;
+        }
+
+        if (typeof window.recuperarExamen !== "function") {
+          if (showFeedback) showToast("Aún conectando con Firebase...", true);
+          return;
+        }
+
+        const saved = await window.recuperarExamen(cedula, paralelo || "general", attemptNumber);
+        if (!saved) {
+          if (showFeedback) showToast("No se encontró un intento previo para esa cédula.", false);
+          return;
+        }
+
+        if (saved.nombre && saved.nombre !== "No especificado" && !document.getElementById("student-name").value) {
+          document.getElementById("student-name").value = saved.nombre;
+        }
+        if (saved.paralelo && saved.paralelo !== "general" && !document.getElementById("student-parallel").value) {
+          document.getElementById("student-parallel").value = saved.paralelo;
+        }
+
+        Object.keys(userAnswers).forEach((k) => delete userAnswers[k]);
+        Object.assign(userAnswers, saved.respuestas || {});
+        currentIndex = Math.min(Math.max(0, Number(saved.indiceActual) || 0), ALL_QUESTIONS.length - 1);
+
+        if (typeof saved.expiresAt === "number" && saved.expiresAt > 0) {
+          expiresAt = saved.expiresAt;
+          remainingSeconds = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+        }
+
+        updateCounters();
+        renderSingleQuestion();
+        renderGrid();
+        setSyncStatus("Recuperado ✓", "ok");
+
+        if (showFeedback) {
+          showToast(`Recuperadas ${Object.keys(userAnswers).length} respuestas.`, false);
+        }
+
+        if (saved.finalizado && !isSubmitted) {
+          submitExam(saved.motivoCierre || "manual", true);
+          if (showFeedback) {
+            showToast("Este intento ya estaba finalizado. Usa «Nuevo estudiante» para otro alumno.", false);
+          }
+        }
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById("question-grid");
+        grid.innerHTML = "";
+        ALL_QUESTIONS.forEach((q, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.textContent = String(q.globalNumber);
+          const isCurrent = idx === currentIndex;
+          const isAnswered = Boolean(userAnswers[q.uid]);
+
+          let classes = "h-8 rounded-lg text-xs font-bold border transition cursor-pointer ";
+          if (isSubmitted) {
+            const isCorrect = userAnswers[q.uid] === q.answer;
+            classes += isCorrect
+              ? "bg-emerald-600 text-white border-emerald-700"
+              : "bg-rose-600 text-white border-rose-700";
+            if (isCurrent) classes += " ring-2 ring-[#0b2545] ring-offset-1";
+          } else if (isCurrent) {
+            classes += "bg-[#0b2545] text-white border-[#0b2545]";
+          } else if (isAnswered) {
+            classes += "bg-blue-100 text-[#0b2545] border-blue-400 hover:bg-blue-200";
+          } else {
+            classes += "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+          }
+
+          btn.className = classes;
+          btn.addEventListener("click", () => {
+            currentIndex = idx;
+            renderSingleQuestion();
+            renderGrid();
+            persistProgress(null, false);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderSingleQuestion() {
+        const q = ALL_QUESTIONS[currentIndex];
+        const chosen = userAnswers[q.uid] || null;
+
+        document.getElementById("sq-number-badge").textContent = `Pregunta ${q.globalNumber} de ${ALL_QUESTIONS.length}`;
+        document.getElementById("sq-subject-badge").textContent = q.subjectName;
+        document.getElementById("sq-text").textContent = q.q;
+
+        const statusBadge = document.getElementById("sq-status-badge");
+        if (isSubmitted) {
+          const ok = chosen === q.answer;
+          statusBadge.textContent = ok ? "CORRECTA" : "INCORRECTA";
+          statusBadge.className = ok
+            ? "text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-600 text-white"
+            : "text-xs font-extrabold px-3 py-1 rounded-full bg-rose-600 text-white";
+        } else {
+          statusBadge.textContent = chosen ? `Respondida (${chosen})` : "Sin responder";
+          statusBadge.className = chosen
+            ? "text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-[#0b2545]"
+            : "text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600";
+        }
+
+        const optionsContainer = document.getElementById("sq-options");
+        optionsContainer.innerHTML = "";
+
+        q.options.forEach((optText, i) => {
+          const letter = LETTERS[i];
+          const isSelected = chosen === letter;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.disabled = isSubmitted;
+
+          let btnClass =
+            "w-full text-left flex items-start gap-3.5 p-4 rounded-xl border-2 transition ";
+          if (isSubmitted) {
+            if (letter === q.answer) {
+              btnClass += "border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold";
+            } else if (isSelected) {
+              btnClass += "border-rose-600 bg-rose-50 text-rose-950 font-semibold";
+            } else {
+              btnClass += "border-slate-200 bg-white text-slate-600";
+            }
+          } else if (isSelected) {
+            btnClass += "border-[#0b2545] bg-[#eef4fb] text-[#0b2545] font-semibold cursor-pointer";
+          } else {
+            btnClass += "border-slate-200 bg-white text-slate-800 hover:border-[#0b2545] hover:bg-slate-50 cursor-pointer";
+          }
+
+          btn.className = btnClass;
+          btn.innerHTML = `
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-extrabold shrink-0 ${
+              isSelected ? "bg-[#0b2545] text-white" : "bg-slate-100 text-slate-700"
+            }">${letter}</span>
+            <span class="text-sm sm:text-base leading-snug pt-0.5">${optText}</span>
+          `;
+
+          if (!isSubmitted) {
+            btn.addEventListener("click", () => {
+              userAnswers[q.uid] = letter;
+              updateCounters();
+              renderSingleQuestion();
+              renderGrid();
+              persistProgress(null, true);
+            });
+          }
+
+          optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById("btn-prev").disabled = currentIndex === 0;
+        document.getElementById("btn-next").disabled = currentIndex === ALL_QUESTIONS.length - 1;
+      }
+
+      function calculateResults() {
+        let totalCorrect = 0;
+        let totalAnswered = 0;
+        const bySubject = {};
+
+        SUBJECTS.forEach((s) => {
+          bySubject[s.id] = { name: s.name, correct: 0, answered: 0, total: s.questions.length };
+        });
+
+        ALL_QUESTIONS.forEach((q) => {
+          const chosen = userAnswers[q.uid] || null;
+          if (chosen) {
+            totalAnswered++;
+            bySubject[q.subjectId].answered++;
+          }
+          if (chosen === q.answer) {
+            totalCorrect++;
+            bySubject[q.subjectId].correct++;
+          }
+        });
+
+        const grade10 = ((totalCorrect / ALL_QUESTIONS.length) * 10).toFixed(2);
+        return { totalCorrect, totalAnswered, totalQuestions: ALL_QUESTIONS.length, grade10, bySubject };
+      }
+
+      function wrapLines(ctx, text, maxWidth) {
+        const words = String(text || "").split(/\s+/);
+        const lines = [];
+        let line = "";
+        for (let i = 0; i < words.length; i++) {
+          const test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = words[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function exportFullSheetPng() {
+        try {
+          showToast("Renderizando toda la hoja en PNG...", false);
+          const res = calculateResults();
+          const studentName = (document.getElementById("student-name").value || "").trim() || "No especificado";
+          const studentId = (document.getElementById("student-id").value || "").trim() || "No especificado";
+          const studentParallel = (document.getElementById("student-parallel").value || "").trim() || "No especificado";
+
+          const width = 1240;
+          const pad = 36;
+          const innerW = width - pad * 2;
+
+          const measCanvas = document.createElement("canvas");
+          const mctx = measCanvas.getContext("2d");
+
+          const rows = ALL_QUESTIONS.map((q) => {
+            const chosen = userAnswers[q.uid] || null;
+            const isCorrect = chosen === q.answer;
+            const chosenText = chosen ? `${chosen}) ${q.options[LETTERS.indexOf(chosen)]}` : "Sin responder";
+            const correctText = `${q.answer}) ${q.options[LETTERS.indexOf(q.answer)]}`;
+
+            mctx.font = "700 15px Inter, system-ui, sans-serif";
+            const qLines = wrapLines(mctx, `${q.globalNumber}. [${q.subjectName}] ${q.q}`, innerW - 185);
+            const h = Math.max(76, 30 + qLines.length * 21 + (isCorrect ? 22 : 42));
+            return { q, chosen, isCorrect, chosenText, correctText, qLines, h };
+          });
+
+          const totalHeight = pad * 2 + 330 + rows.reduce((acc, r) => acc + r.h + 10, 0) + 40;
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = totalHeight;
+          const ctx = canvas.getContext("2d");
+
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(0, 0, width, totalHeight);
+
+          ctx.fillStyle = "#0b2545";
+          ctx.fillRect(pad, pad, innerW, 136);
+          ctx.fillStyle = "#93c5fd";
+          ctx.font = "700 14px Inter, system-ui, sans-serif";
+          ctx.fillText("CÓDIGO AMIE 09H03844 · El Empalme - Ecuador", pad + 24, pad + 34);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 30px Inter, system-ui, sans-serif";
+          ctx.fillText("UNIDAD EDUCATIVA VICENTE ROCAFUERTE", pad + 24, pad + 76);
+          ctx.font = "800 18px Inter, system-ui, sans-serif";
+          ctx.fillText("EXAMEN DE GRADO — HOJA COMPLETA DE RESULTADOS", pad + 24, pad + 112);
+
+          const boxY = pad + 152;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(pad, boxY, innerW, 152);
+          ctx.strokeStyle = "#0b2545";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(pad, boxY, innerW, 152);
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "700 16px Inter, system-ui, sans-serif";
+          ctx.fillText(`Nombre: ${studentName}   |   Cédula/ID: ${studentId}   |   Paralelo: ${studentParallel}`, pad + 22, boxY + 34);
+
+          ctx.fillStyle = "#0b2545";
+          ctx.font = "800 26px Inter, system-ui, sans-serif";
+          ctx.fillText(
+            `Puntaje: ${res.totalCorrect} / ${res.totalQuestions}   |   Nota: ${res.grade10} / 10   |   Respondidas: ${res.totalAnswered} / ${res.totalQuestions}`,
+            pad + 22,
+            boxY + 76
+          );
+
+          const breakdownLine = SUBJECTS.map((s) => `${s.name}: ${res.bySubject[s.id].correct}/20`).join("  ·  ");
+          ctx.fillStyle = "#334155";
+          ctx.font = "600 14px Inter, system-ui, sans-serif";
+          ctx.fillText(breakdownLine, pad + 22, boxY + 118);
+
+          let y = boxY + 172;
+          rows.forEach((item) => {
+            ctx.fillStyle = item.isCorrect ? "#f0fdf4" : "#fff1f2";
+            ctx.fillRect(pad, y, innerW, item.h);
+            ctx.strokeStyle = item.isCorrect ? "#10b981" : "#f43f5e";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(pad, y, innerW, item.h);
+
+            ctx.fillStyle = item.isCorrect ? "#059669" : "#e11d48";
+            ctx.fillRect(pad + innerW - 148, y + 12, 134, 28);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "800 13px Inter, system-ui, sans-serif";
+            ctx.fillText(item.isCorrect ? "CORRECTA" : "INCORRECTA", pad + innerW - 119, y + 31);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "700 15px Inter, system-ui, sans-serif";
+            item.qLines.forEach((ln, idx) => {
+              ctx.fillText(ln, pad + 18, y + 30 + idx * 21);
+            });
+
+            const metaY = y + 30 + item.qLines.length * 21 + 4;
+            ctx.fillStyle = "#334155";
+            ctx.font = "600 13px Inter, system-ui, sans-serif";
+            ctx.fillText(`Respuesta marcada: ${item.chosenText}`, pad + 18, metaY);
+
+            if (!item.isCorrect) {
+              ctx.fillStyle = "#065f46";
+              ctx.font = "700 13px Inter, system-ui, sans-serif";
+              ctx.fillText(`Respuesta correcta: ${item.correctText}`, pad + 18, metaY + 20);
+            }
+
+            y += item.h + 10;
+          });
+
+          const dataUrl = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = "examen_grado_vicente_rocafuerte_100_preguntas.png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+
+          showToast("Imagen PNG completa descargada correctamente.", false);
+        } catch (_e) {
+          showToast("Error al generar la imagen PNG. Puede usar IMPRIMIR.", true);
+        }
+      }
+
+      function submitExam(reason, skipPersist) {
+        if (isSubmitted) return;
+        isSubmitted = true;
+
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+
+        const nameVal = (document.getElementById("student-name").value || "").trim() || "No especificado";
+        const idVal = (document.getElementById("student-id").value || "").trim() || "No especificado";
+        const parallelVal = (document.getElementById("student-parallel").value || "").trim() || "No especificado";
+
+        document.getElementById("student-name").disabled = true;
+        document.getElementById("student-id").disabled = true;
+        document.getElementById("student-parallel").disabled = true;
+        document.getElementById("btn-open-confirm").disabled = true;
+        document.getElementById("btn-open-confirm").classList.add("opacity-60", "cursor-not-allowed");
+
+        if (reason === "timeout") {
+          document.getElementById("timeout-banner").classList.remove("hidden");
+          document.getElementById("result-status-note").textContent =
+            "Cerrado automáticamente al cumplirse las 2 horas (02:00:00).";
+        } else {
+          document.getElementById("result-status-note").textContent =
+            "Examen calificado y bloqueado.";
+        }
+
+        const res = calculateResults();
+        document.getElementById("result-student-name").textContent = `Nombre: ${nameVal}`;
+        document.getElementById("result-student-meta").textContent = `Cédula / ID: ${idVal} · Paralelo: ${parallelVal}`;
+        document.getElementById("print-student-name").textContent = `Nombre: ${nameVal}`;
+        document.getElementById("print-student-id").textContent = `Cédula / ID: ${idVal}`;
+        document.getElementById("print-student-parallel").textContent = `Paralelo: ${parallelVal}`;
+        document.getElementById("print-student-summary").textContent =
+          `Aciertos: ${res.totalCorrect} / ${res.totalQuestions} · Nota: ${res.grade10} / 10`;
+        document.getElementById("result-timestamp").textContent = `Fecha y hora: ${new Date().toLocaleString("es-EC")}`;
+
+        document.getElementById("final-score").textContent = `${res.totalCorrect} / ${res.totalQuestions}`;
+        document.getElementById("final-grade").textContent = `${res.grade10} / 10`;
+        document.getElementById("final-answered").textContent = `${res.totalAnswered} / ${res.totalQuestions}`;
+
+        const breakdownEl = document.getElementById("subject-breakdown");
+        breakdownEl.innerHTML = "";
+        SUBJECTS.forEach((s) => {
+          const item = res.bySubject[s.id];
+          const card = document.createElement("div");
+          card.className = "bg-slate-50 border border-slate-200 rounded-xl p-4";
+          card.innerHTML = `
+            <div class="text-xs font-bold text-slate-500 uppercase truncate">${s.name}</div>
+            <div class="text-2xl font-extrabold text-[#0b2545] mt-1">${item.correct} / ${item.total}</div>
+            <div class="text-xs text-slate-500 mt-0.5">Respondidas: ${item.answered}</div>
+          `;
+          breakdownEl.appendChild(card);
+        });
+
+        const reviewEl = document.getElementById("review-list");
+        reviewEl.innerHTML = "";
+        ALL_QUESTIONS.forEach((q) => {
+          const chosen = userAnswers[q.uid] || null;
+          const isCorrect = chosen === q.answer;
+          const chosenText = chosen ? `${chosen}) ${q.options[LETTERS.indexOf(chosen)]}` : "Sin responder";
+          const correctText = `${q.answer}) ${q.options[LETTERS.indexOf(q.answer)]}`;
+
+          const row = document.createElement("div");
+          row.className = `review-item rounded-xl border p-4 ${
+            isCorrect ? "border-emerald-300 bg-emerald-50/70" : "border-rose-300 bg-rose-50/70"
+          }`;
+          row.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-bold text-slate-700">Pregunta ${q.globalNumber} · ${q.subjectName}</span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
+                isCorrect ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+              }">${isCorrect ? "CORRECTA" : "INCORRECTA"}</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">${q.q}</p>
+            <div class="mt-2 text-xs text-slate-800 space-y-0.5">
+              <div><span class="font-bold">Su respuesta:</span> ${chosenText}</div>
+              ${!isCorrect ? `<div class="text-emerald-900"><span class="font-bold">Respuesta correcta:</span> ${correctText}</div>` : ""}
+            </div>
+          `;
+          reviewEl.appendChild(row);
+        });
+
+        renderSingleQuestion();
+        renderGrid();
+
+        if (!skipPersist) {
+          persistProgress(reason, true);
+        }
+
+        const panel = document.getElementById("results-panel");
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function startTimer() {
+        const display = document.getElementById("timer-display");
+        const box = document.getElementById("timer-box");
+        remainingSeconds = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+        display.textContent = formatHMS(remainingSeconds);
+
+        timerInterval = setInterval(() => {
+          remainingSeconds = Math.max(0, Math.floor((expiresAt - Date.now()) / 1000));
+          display.textContent = formatHMS(remainingSeconds);
+
+          if (remainingSeconds <= 300 && remainingSeconds > 0) {
+            box.className = "bg-rose-600 text-white border border-rose-400 rounded-xl px-3.5 py-1.5 text-center animate-pulse";
+          }
+
+          if (remainingSeconds <= 0) {
+            display.textContent = "00:00:00";
+            submitExam("timeout", false);
+          }
+        }, 1000);
+      }
+
+      function openConfirmModal() {
+        if (isSubmitted) return;
+        const answered = Object.keys(userAnswers).length;
+        const unanswered = ALL_QUESTIONS.length - answered;
+        document.getElementById("confirm-modal-text").textContent =
+          unanswered > 0
+            ? `Ha respondido ${answered} de ${ALL_QUESTIONS.length} preguntas (${unanswered} sin responder). ¿Desea finalizar y calificar ahora?`
+            : `Ha respondido las ${ALL_QUESTIONS.length} preguntas. ¿Desea finalizar y calificar ahora?`;
+        const modal = document.getElementById("confirm-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeConfirmModal() {
+        const modal = document.getElementById("confirm-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      document.getElementById("btn-prev").addEventListener("click", () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderSingleQuestion();
+          renderGrid();
+          persistProgress(null, false);
+        }
+      });
+
+      document.getElementById("btn-next").addEventListener("click", () => {
+        if (currentIndex < ALL_QUESTIONS.length - 1) {
+          currentIndex++;
+          renderSingleQuestion();
+          renderGrid();
+          persistProgress(null, false);
+        }
+      });
+
+      document.getElementById("btn-recover-exam").addEventListener("click", () => recoverProgress(true));
+      document.getElementById("btn-new-student").addEventListener("click", () => resetForNewStudent(true));
+      document.getElementById("btn-open-confirm").addEventListener("click", openConfirmModal);
+      document.getElementById("btn-cancel-confirm").addEventListener("click", closeConfirmModal);
+      document.getElementById("btn-confirm-submit").addEventListener("click", () => {
+        closeConfirmModal();
+        submitExam("manual", false);
+      });
+
+      const btnSaveResults = document.getElementById("btn-save-results");
+      if (btnSaveResults) {
+        btnSaveResults.addEventListener("click", async () => {
+          btnSaveResults.disabled = true;
+          btnSaveResults.textContent = "GUARDANDO...";
+          const out = await persistProgress("manual-save", true);
+          if (out?.ok) {
+            btnSaveResults.textContent = "GUARDADO ✓";
+            showToast("Resultados guardados en la nube y en este equipo.", false);
+          } else if (out?.offline) {
+            btnSaveResults.textContent = "REINTENTAR GUARDAR";
+            showToast("Sin conexión a la nube: quedó respaldado en este equipo.", true);
+          } else {
+            btnSaveResults.textContent = "RESPALDO LOCAL ✓";
+            showToast("Guardado en el navegador (localStorage).", false);
+          }
+          btnSaveResults.disabled = false;
+        });
+      }
+
+      document.getElementById("btn-print-results").addEventListener("click", () => window.print());
+      document.getElementById("btn-save-png").addEventListener("click", exportFullSheetPng);
+
+      ["student-name", "student-id", "student-parallel"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => persistProgress(null, true));
+      });
+
+      window.addEventListener("firebase-examen-listo", () => {
+        const currentId = getStudentInfo().cedula;
+        if (currentId) recoverProgress(false);
+      });
+
+      // Renderizado inmediato al abrir (siempre limpio para el siguiente estudiante)
+      renderSingleQuestion();
+      renderGrid();
+      updateCounters();
+      startTimer();
+    })();
+  </script>
+</body>
+</html>
